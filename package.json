@@ -1,0 +1,1 @@
+{"name":"findit","version":"1.0.0","description":"Школьное бюро находок Findit","scripts":{"start":"node server.js"},"engines":{"node":">=18"}}

@@ -1,0 +1,15 @@
+# Render.com: New → Blueprint → выберите этот репозиторий
+services:
+  - type: web
+    name: findit
+    runtime: docker
+    plan: free            # на free-плане данные стираются при перезапуске
+    healthCheckPath: /api/c/meta/cats
+    # Для постоянного хранения данных: plan: starter и диск ниже
+    # disk:
+    #   name: data
+    #   mountPath: /data
+    #   sizeGB: 1
+    # envVars:
+    #   - key: DATA_DIR
+    #     value: /data

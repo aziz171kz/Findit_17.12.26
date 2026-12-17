@@ -1,0 +1,16 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Syntax check
+        run: node --check server.js
+      - name: Smoke test
+        run: |
+          PORT=3999 DATA_DIR=/tmp/findit node server.js & sleep 2
+          curl -fs localhost:3999/ > /dev/null
+          curl -fs localhost:3999/api/c/ads
